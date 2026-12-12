@@ -1,1 +1,6 @@
-f=require('fs'),n=f.globSync('/input/*')[0];f.writeFileSync(n.replace(/in/g,'out'),(''+f.readFileSync(n)).replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
+const fs = require('fs');
+const s = fs.globSync('/input/*')[0];
+const t = '' + fs.readFileSync(s);
+const p = t.replace(/.*\n/, '');
+const r = p.replace(/(.)\1*/g, m => m.length + m[0]);
+fs.writeFileSync(s.replace(/in/g, 'out'), r);
